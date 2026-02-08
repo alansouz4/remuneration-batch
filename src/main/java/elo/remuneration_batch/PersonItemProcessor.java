@@ -16,6 +16,6 @@ public class PersonItemProcessor implements ItemProcessor<Person, Person> {
 
         log.info("Converting: ({}) into ({})", person, transformedPerson);
 
-        return person;
+        return transformedPerson;
     }
 }

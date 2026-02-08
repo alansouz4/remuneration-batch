@@ -1,0 +1,25 @@
+version: '3.8'
+
+services:
+  mysql:
+    image: mysql:5.7
+    container_name: mysql_container
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: root123
+      MYSQL_DATABASE: spring_batch
+      MYSQL_USER: appuser
+      MYSQL_PASSWORD: senha123
+    ports:
+      - "3306:3306"
+  mysql-app:
+    image: mysql:5.7
+    container_name: mysql-app_container
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: root123
+      MYSQL_DATABASE: app
+      MYSQL_USER: appuser
+      MYSQL_PASSWORD: senha123
+    ports:
+      - "3307:3306"

@@ -1,3 +1,26 @@
 spring:
   application:
     name: remuneration-batch
+
+  datasource:
+    jdbcUrl: jdbc:mysql://localhost:3306/spring_batch?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    username: appuser
+    password: senha123
+app:
+  datasource:
+    jdbcUrl: jdbc:mysql://localhost:3307/app?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    username: appuser
+    password: senha123
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQL8Dialect
+
+  batch:
+    jdbc:
+      initialize-schema: always

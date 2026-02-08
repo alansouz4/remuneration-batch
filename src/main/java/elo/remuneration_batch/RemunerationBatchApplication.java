@@ -7,7 +7,7 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 public class RemunerationBatchApplication {
 
 	public static void main(String[] args) {
-		SpringApplication.run(RemunerationBatchApplication.class, args);
+        System.exit(SpringApplication.exit(SpringApplication.run(RemunerationBatchApplication.class, args)));
 	}
 
 }
