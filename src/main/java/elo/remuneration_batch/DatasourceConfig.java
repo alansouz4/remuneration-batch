@@ -23,6 +23,9 @@ import javax.sql.XADataSource;
 @Configuration
 public class DatasourceConfig {
 
+    /*
+         '------ Mapeando as propriedades de cada banco MySQL ------'
+     */
     @Primary
     @Bean
     @ConfigurationProperties(prefix = "spring.datasource")
@@ -36,8 +39,9 @@ public class DatasourceConfig {
         return new DataSourceProperties();
     }
 
-    // AtomikosDataSourceBean é a biblioteca que ira orquestrar o 2 Phase Commits
-    // DataSourceProperties injetando as propriedades do banco app1
+    /*
+         '------- Cria AtomikosDataSourceBean e injeta DataSourceProperties - nos 2 bancos ------'
+     */
     @Bean
     public DataSource app1DS(@Qualifier("app1Props") DataSourceProperties app1Props) {
         XADataSource xaDataSource = createXaDataSource(app1Props);
@@ -53,8 +57,6 @@ public class DatasourceConfig {
         return new DataSourceProperties();
     }
 
-    // AtomikosDataSourceBean é a biblioteca que ira orquestrar o 2 Phase Commits
-    // DataSourceProperties injetando as propriedades do banco app1
     @Bean
     public DataSource app2DS(@Qualifier("app2Props") DataSourceProperties app2Props) {
         XADataSource xaDataSource = createXaDataSource(app2Props);
@@ -64,17 +66,17 @@ public class DatasourceConfig {
         return bean;
     }
 
-//    @Bean
-//    public PlatformTransactionManager transactionManagerApp(@Qualifier("app1DS") DataSource dataSource) {
-//        return new DataSourceTransactionManager(dataSource);
-//    }
-
-        @Bean(name = "appJdbcTemplate")
+    /*
+         '------- Criando um Bean para o listener consulta o resultado no banco app1 ----------'
+     */
+    @Bean(name = "appJdbcTemplate")
     public JdbcTemplate appJdbcTemplate(@Qualifier("app1DS") DataSource app1DS) {
         return new JdbcTemplate(app1DS);
     }
 
-    // cria XADataSource para falar na lingua do 2 Phase Commits
+    /*
+         '------- Criando um XADataSource para falar na lingua do 2 Phase Commits ----------'
+     */
     private XADataSource createXaDataSource(DataSourceProperties dsProps) {
         MysqlXADataSource xaDataSource = new MysqlXADataSource();
         xaDataSource.setURL(dsProps.getUrl());
@@ -83,6 +85,9 @@ public class DatasourceConfig {
         return xaDataSource;
     }
 
+    /*
+         '-------------------Criando uma transação---------------------'
+     */
     @Bean
     public UserTransaction userTransaction() {
         return new UserTransactionImp(); // retorna como interface
