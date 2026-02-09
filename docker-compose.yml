@@ -12,14 +12,25 @@ services:
       MYSQL_PASSWORD: senha123
     ports:
       - "3306:3306"
-  mysql-app:
+  mysql-app1:
     image: mysql:5.7
-    container_name: mysql-app_container
+    container_name: mysql-app1_container
     restart: always
     environment:
       MYSQL_ROOT_PASSWORD: root123
-      MYSQL_DATABASE: app
+      MYSQL_DATABASE: app1
       MYSQL_USER: appuser
       MYSQL_PASSWORD: senha123
     ports:
       - "3307:3306"
+  mysql-app2:
+    image: mysql:5.7
+    container_name: mysql-app2_container
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: root123
+      MYSQL_DATABASE: app2
+      MYSQL_USER: appuser
+      MYSQL_PASSWORD: senha123
+    ports:
+      - "3308:3306"

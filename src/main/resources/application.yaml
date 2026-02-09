@@ -7,9 +7,15 @@ spring:
     driver-class-name: com.mysql.cj.jdbc.Driver
     username: appuser
     password: senha123
-app:
+app1:
   datasource:
-    jdbcUrl: jdbc:mysql://localhost:3307/app?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+    url: jdbc:mysql://localhost:3307/app1?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    username: appuser
+    password: senha123
+app2:
+  datasource:
+    url: jdbc:mysql://localhost:3308/app2?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
     driver-class-name: com.mysql.cj.jdbc.Driver
     username: appuser
     password: senha123
