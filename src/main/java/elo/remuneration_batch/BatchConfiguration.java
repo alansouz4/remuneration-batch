@@ -9,11 +9,9 @@ import org.springframework.batch.core.step.builder.StepBuilder;
 import org.springframework.batch.infrastructure.item.ItemReader;
 import org.springframework.batch.infrastructure.item.ItemWriter;
 import org.springframework.batch.infrastructure.item.database.BeanPropertyItemSqlParameterSourceProvider;
-import org.springframework.batch.infrastructure.item.database.JdbcBatchItemWriter;
+import org.springframework.batch.infrastructure.item.database.ItemPreparedStatementSetter;
 import org.springframework.batch.infrastructure.item.database.builder.JdbcBatchItemWriterBuilder;
-import org.springframework.batch.infrastructure.item.file.FlatFileItemReader;
 import org.springframework.batch.infrastructure.item.file.builder.FlatFileItemReaderBuilder;
-import org.springframework.batch.infrastructure.item.support.CompositeItemWriter;
 import org.springframework.batch.infrastructure.item.support.builder.CompositeItemWriterBuilder;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
@@ -25,7 +23,9 @@ import org.springframework.core.io.ClassPathResource;
 import org.springframework.transaction.PlatformTransactionManager;
 
 import javax.sql.DataSource;
+import java.sql.SQLException;
 import java.util.List;
+import java.util.Objects;
 
 @Configuration
 @EnableAutoConfiguration
@@ -73,15 +73,6 @@ public class BatchConfiguration {
         return new PersonItemProcessor();
     }
 
-//    @Bean
-//    public JdbcBatchItemWriter<Person> writer(@Qualifier("app1DS") DataSource dataSource) {
-//        return new JdbcBatchItemWriterBuilder<Person>()
-//                .sql("INSERT INTO people (first_name, last_name) VALUES (:firstName, :lastName)")
-//                .dataSource(dataSource)
-//                .beanMapped()
-//                .build();
-//    }
-
     @Bean
     public ItemWriter<Person> writer(
             @Qualifier("writerApp1") ItemWriter<Person> writerApp1,
@@ -97,8 +88,8 @@ public class BatchConfiguration {
     public ItemWriter<Person> writerApp1(@Qualifier("app1DS") DataSource dataSource) {
         return new JdbcBatchItemWriterBuilder<Person>()
                 .dataSource(dataSource)
-                .sql("INSERT INTO people (first_name, last_name) VALUES (:firstName, :lastName)")
-                .beanMapped()
+                .sql("INSERT INTO people (first_name, last_name) VALUES (?, ?)")
+                .itemPreparedStatementSetter(itemPreparedStatementSetter())
                 .build();
     }
 
@@ -107,7 +98,18 @@ public class BatchConfiguration {
         return new JdbcBatchItemWriterBuilder<Person>()
                 .dataSource(dataSource)
                 .sql("INSERT INTO people (first_name, last_name) VALUES (:firstName, :lastName)")
-                .beanMapped()
+                .itemSqlParameterSourceProvider(new BeanPropertyItemSqlParameterSourceProvider<>())
                 .build();
+    }
+
+
+    private ItemPreparedStatementSetter<Person> itemPreparedStatementSetter() {
+        return (pessoa, ps) -> {
+            if (Objects.equals(pessoa.firstName(), "ALAN"))
+                throw new SQLException("Opa, deu erro!");
+
+            ps.setString(1, pessoa.firstName());
+            ps.setString(2, pessoa.lastName());
+        };
     }
 }
